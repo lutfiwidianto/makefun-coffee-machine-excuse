@@ -11,8 +11,8 @@ LINE = (
 def main() -> None:
     if not 1 <= len(LINE) <= 160:
         raise ValueError(f"entry must be 1-160 characters, got {len(LINE)}")
-    if "\n" in LINE or not LINE.strip():
-        raise ValueError("entry must be one non-blank line")
+    if "\n" in LINE or "\r" in LINE or LINE != LINE.strip():
+        raise ValueError("entry must be one non-blank line with no padding")
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
